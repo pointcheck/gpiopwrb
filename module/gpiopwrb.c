@@ -40,7 +40,7 @@
 #ifdef GPIOPWRB_DEBUG
 #define dprintf printf
 #else
-#define dprintf(x, arg...)
+#define dprintf(x, ...)
 #endif
 
 static struct gpiopwrb_softc {
@@ -126,8 +126,9 @@ gpiopwrb_daemon(void *arg)
 
 		bool changed = (gpio_state != gpio_state_prev);
 
-		dprintf("gpiopwrb: poll... gpio pin %d state = %d, changed = %s\n",
-			sc->pin_num, gpio_state, changed ? "YES" : "no");
+		dprintf("gpiopwrb: poll... gpio pin %d state = %d,"
+			" changed = %s\n", sc->pin_num, gpio_state,
+			changed ? "YES" : "no");
 
 		if (changed) {
 			printf("gpiopwrb: GPIO pin %d changed, "
@@ -182,8 +183,7 @@ gpiopwrb_identify(driver_t *driver, device_t parent)
 	if ((hint_value = kern_getenv(hint_str)) != NULL) {
 		sc->pin_num = strtol(hint_value, NULL, 0);
 		freeenv(hint_value);
-	}
-	else
+	} else
 		sc->pin_num = GPIO_PWRB_PIN_NUM;
 
 	dprintf("gpiopwrb: new child_dev = %p for parrent = %p, main_dev = %p, "
@@ -199,8 +199,7 @@ gpiopwrb_identify(driver_t *driver, device_t parent)
 	if ((hint_value = kern_getenv(hint_str)) != NULL) {
 		strlcpy(sc->acpi_path, hint_value, ACPI_PATH_SIZE);
 		freeenv(hint_value);
-	}
-	else
+	} else
 		strlcpy(sc->acpi_path, GPIO_PWRB_ACPI_PATH, ACPI_PATH_SIZE);
 
 	dprintf("gpiopwrb: acpi path hint = %s, value = %s\n",

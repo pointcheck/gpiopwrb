@@ -30,7 +30,7 @@ This module was tested on and developped for **HP Laptop Model 15s-eq1337ur** (P
 ```
 make clean
 make
-sudo cp gpiopwrb.ko /boot/kernel/ 
+sudo cp gpiopwrb.ko /boot/kernel/
 ```
 
 ## Configuring gpiopwrb module
@@ -63,7 +63,7 @@ modules which are not provided during boot time.
 
  - For testing, you can use kenv(1) command to temporarily set different hints for **gpiopwrb** module:
 
- - The exact behaviour of your system upon poweroff/sleep event is regulated by **hw.acpi.power_button_state** sysctl variable. 
+ - The exact behaviour of your system upon poweroff/sleep event is regulated by **hw.acpi.power_button_state** sysctl variable.
 
 ```
 # kenv hint.gpiopwrb.0.pin_num=0
@@ -74,7 +74,7 @@ Use single backslash and single quote character while in shell!
 
 Use ```kldunload gpiopwrb || kldload gpiopwrb``` to reload module with new hints.
 
-## More reads 
+## More reads
 
 A general description of ACPI subsystem can be found in following system man pages:
 
